@@ -69,7 +69,7 @@ $row2 = mysqli_fetch_assoc($result3);
                     </li>
 
                     <li>
-                        <a href="create.php"
+                        <a href="devices/create.php"
                            class="flex items-center gap-3 text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-3 rounded-lg">
                             <span>➕</span>
                             Ajouter Device

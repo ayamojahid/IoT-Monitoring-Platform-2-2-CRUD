@@ -15,7 +15,7 @@ CREATE TABLE Devices (
     idD INT AUTO_INCREMENT PRIMARY KEY,
     NumeroSerie VARCHAR(50),
     Nom VARCHAR(50) NOT NULL,
-    etat VARCHAR(100),
+    etat enum('active' , 'inactive' , 'maintenance'),
     idLocations INT NOT NULL,
     CONSTRAINT FkLocations
     FOREIGN KEY (idLocations) REFERENCES Locations(idL)
