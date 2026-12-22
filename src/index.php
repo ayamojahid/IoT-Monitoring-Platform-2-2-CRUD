@@ -1,4 +1,20 @@
 <?php
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $nomm = $_POST['nom'];
+        if(empty($nomm)) {
+         echo $nomm;
+         header("Locations : create.php");
+        }
+        else{
+         echo $nomm;
+            echo 'element0 emplty';
+        }
+    }
+
+
+
+
+
 
 include "database.php";
 
@@ -151,4 +167,8 @@ $row2 = mysqli_fetch_assoc($result3);
 </div>
         
         </body>
+
+    
+
+
     </html>
