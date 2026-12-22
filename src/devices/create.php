@@ -1,62 +1,128 @@
-<!-- AJOUTER LE DEVICES -->
+<?
+$con = mysqli_connect('database' , 'iot_user'  , 'iot_password' , 'iot_platform');
+$Query = 'SELECT * FROM Locations';
+
+$result = mysqli_query($con , $Query);
+
+
+
+?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Ajouter un Device</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
 </head>
-<body>
-<div class="relative flex flex-col rounded-xl bg-transparent m-50">
-  <h4 class="block text-xl font-medium text-slate-800">
-    Ajouter un Device
-  </h4>
-  <p class="text-slate-500 font-light">
-   Entrer les information de device
-  </p>
-  <form action="../index.php" method="post" class="mt-8 mb-2 w-80 max-w-screen-lg sm:w-96">
-    <div class="mb-1 flex flex-col gap-6">
-      <div class="w-full max-w-sm min-w-[200px]">
-        <label class="block mb-2 text-sm text-slate-600">
-         Numero de Serie
-        </label>
-        <input type="text" name="numserie" required class="w-full bg-transparent placeholder:text-slate-400 text-slate-700 text-sm border border-slate-200 rounded-md px-3 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow" placeholder="Numéro de série de device" />
-      </div>
-      <div class="w-full max-w-sm min-w-[200px]">
-        <label class="block mb-2 text-sm text-slate-600">
-         Nom
-        </label>
-        <input  type="text" name="nom" class="w-full bg-transparent placeholder:text-slate-400 text-slate-700 text-sm border border-slate-200 rounded-md px-3 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow" placeholder="Nom de device" />
-      </div>
-      <div class="w-full max-w-sm min-w-[200px]">
-        <label class="block mb-2 text-sm text-slate-600 mb-5">Choisir une option
+
+<body class="min-h-screen bg-gray-100">
+       <div class="flex min-h-screen">
+
+        <?php include "../includes/header.php"; ?>
+ <main class="flex-1 flex items-center justify-center p-6">
+
+            <div class="w-full max-w-lg bg-white rounded-2xl shadow-lg p-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h4 class="text-2xl font-bold text-gray-800">
+                Ajouter un Device
+            </h4>
+
+            <p class="text-sm text-gray-500 mt-2">
+                Entrer les informations du device
+            </p>
+        </div>
+
         
-        <select name="opt" id="" class="w-full block mb-2 text-sm text-slate-600 border border-slate-200 rounded-md px-3 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow ">
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-            <option value="maintenance">Maitenance</option>
-        </select>
+        <form action="../index.php" method="post" class="space-y-5">
 
-        </label>
-      </div>
-        <div class="w-full max-w-sm min-w-[200px]">
-        <label class="block mb-2 text-sm text-slate-600">
-          Id Locations
-        </label>
-        <input required type="number" class="w-full bg-transparent placeholder:text-slate-400 text-slate-700 text-sm border border-slate-200 rounded-md px-3 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow" placeholder="Your Password" />
-      </div>
+            <!-- num serie -->
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Numéro de série
+                </label>
+
+                <input
+                    type="text"
+                    name="numserie"
+                    required
+                    placeholder="Ex : DEV-001"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-700 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                >
+            </div>
+
+            <!-- nom -->
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Nom du Device
+                </label>
+<?php
+if (isset($_GET['error'])) {
+    echo '<p class="text-red-500 text-sm mt-2">' . $_GET['error'] . '</p>';
+}
+?>
+                <input
+                    type="text"
+                    name="nom"
+                    placeholder="Ex : Station météo"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-700 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                >
+            </div>
+
+            <!-- etat -->
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    État du Device
+                </label>
+
+                <select
+                    name="opt"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-700 bg-white outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                     <?for($i=0 ; $i < $result->num_rows ; $i++) {
+                      $row=mysqli_fetch_assoc($result); ?>
+                    <option value=" <?= $row['idL']?> "><?=$row['Nom'] ?> </option> <?}?>
+                    
+                </select>
+            </div>
+
+            <!-- location -->
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    ID Location
+                </label>
+
+                <input
+                    required
+                    type="number"
+                    name="idLocations"
+                    placeholder="Ex : 1"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-700 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                >
+            </div>
+
+            <!-- bouton -->
+            <button
+                type="submit"
+                class="w-full bg-green-700 hover:bg-green-800 text-white font-medium py-3 rounded-lg transition duration-300 shadow-sm"
+            >
+                Ajouter un Device
+            </button>
+
+            <a
+                href="../index.php"
+                class="block text-center text-sm text-gray-500 hover:text-green-700 transition"
+            >
+                Annuler et retourner
+            </a>
+
+        </form>
+  </div>
+
+        </main>
+
     </div>
-    
-    <button type="submit" class="mt-4 w-full rounded-md bg-slate-800 py-2 px-4 border border-transparent text-center text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
-     Ajouter un Device
-    </button>
-    
-  </form>
-
-
-</div>
 </body>
 </html>

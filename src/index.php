@@ -1,11 +1,13 @@
 <?php
     if($_SERVER['REQUEST_METHOD'] == 'POST') {
-        
+      
           $nom = trim($_POST["nom"]);
         if(empty($nom)) {
-        echo 'error';
-
-         header("Locations : ./devices/create.php");
+       
+         $messageError =  "Le nom est invalide";
+         header("Location: ./devices/create.php?error=" . $messageError);
+        
+        exit();
         }
         else{
          echo $nom;
@@ -75,51 +77,7 @@ $row2 = mysqli_fetch_assoc($result3);
 
 <body class="bg-gray-950 text-white min-h-screen">
        <div class="flex min-h-screen">
-     <aside class="w-64 bg-gray-900 border-r border-gray-800 p-6">
-
-            <h1 class="text-xl font-bold text-blue-400 mb-10">
-                IoT Monitoring
-            </h1>
-
-            <nav>
-                <ul class="space-y-3">
-
-                    <li>
-                        <a href="../index.php"
-                           class="flex items-center gap-3 bg-blue-600 text-white px-4 py-3 rounded-lg">
-                            <span>🏠</span>
-                            Dashboard
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="devices/index.php"
-                           class="flex items-center gap-3 text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-3 rounded-lg">
-                            <span>💻</span>
-                            Devices
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="devices/create.php"
-                           class="flex items-center gap-3 text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-3 rounded-lg">
-                            <span>➕</span>
-                            Ajouter Device
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="../groups/index.php"
-                           class="flex items-center gap-3 text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-3 rounded-lg">
-                            <span>👥</span>
-                            Groups
-                        </a>
-                    </li>
-
-                </ul>
-            </nav>
-
-        </aside>
+<?php include "includes/header.php"; ?>
 
     <div class="max-w-7xl mx-auto px-8 py-10">
 
@@ -170,12 +128,7 @@ $row2 = mysqli_fetch_assoc($result3);
                 </h2>
             </div>
 
-            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
-                <p class="text-gray-400">Total Groups</p>
-                <h2 class="text-3xl font-bold mt-3 text-purple-400">
-                 
-                </h2>
-            </div>
+          
 
            
 

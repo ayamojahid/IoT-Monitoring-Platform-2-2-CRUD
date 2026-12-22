@@ -30,6 +30,12 @@ $result3 = mysqli_query($con, $Query3);
 
 <body class="bg-gray-950 text-white min-h-screen">
 
+    <div class="flex min-h-screen">
+
+       
+        <?php include "../includes/header.php"; ?>
+
+   <main class="flex-1 w-full min-w-0">
     <div class="max-w-7xl mx-auto px-8 py-10">
 
      
@@ -154,6 +160,9 @@ $result3 = mysqli_query($con, $Query3);
             </div>
 
         </section>
+
+              </div>
+        </main>
 
     </div>
 
