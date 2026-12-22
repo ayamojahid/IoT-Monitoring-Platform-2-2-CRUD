@@ -1,5 +1,4 @@
 <?php
-
 include '../database.php';
 $Query = "SELECT * FROM Devices";
 $result = mysqli_query($con, $Query);

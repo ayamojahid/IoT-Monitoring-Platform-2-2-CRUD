@@ -1,14 +1,30 @@
 <?php
     if($_SERVER['REQUEST_METHOD'] == 'POST') {
-        $nomm = $_POST['nom'];
-        if(empty($nomm)) {
-         echo $nomm;
-         header("Locations : create.php");
+        
+          $nom = trim($_POST["nom"]);
+        if(empty($nom)) {
+        echo 'error';
+
+         header("Locations : ./devices/create.php");
         }
         else{
-         echo $nomm;
-            echo 'element0 emplty';
+         echo $nom;
+            echo 'valid';
         }
+
+
+        $nomSerie = trim($_POST["numserie"]);
+        if(empty($nomSerie)) {
+         echo 'error';
+        }
+        else{
+            echo $nomSerie;
+            echo 'valid';
+        }
+
+        $opt = $_POST["opt"];
+        echo $opt;
+        
     }
 
 
