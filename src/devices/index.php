@@ -142,13 +142,26 @@ $result3 = mysqli_query($con, $Query3);
                            
 
                             <td class="px-6 py-4">
-                                <button class="text-blue-400 hover:text-blue-300 mr-3">
+                               
+
+
+                                <form action="edit.php" method="POST">
+                                    <input type="text" name="edit" hidden value="<?= $row["idD"] ?>">
+                                <button type="submit" class="text-blue-400 hover:text-blue-300 mr-3">
                                     Edit
                                 </button>
+                                </button>
+                                </form>
 
-                                <button class="text-red-400 hover:text-red-300">
+
+                                <form action="delete.php" method="POST">
+                                    <input name="delete" type="text" hidden value="<?= $row["idD"] ?>">
+                                <button type="submit" value="" class="text-red-400 hover:text-red-300">
                                     Delete
                                 </button>
+                                </form>
+
+                               
                             </td>
 
                         </tr>

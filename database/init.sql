@@ -19,6 +19,7 @@ CREATE TABLE Devices (
     idLocations INT NOT NULL,
     CONSTRAINT FkLocations
     FOREIGN KEY (idLocations) REFERENCES Locations(idL)
+    ON DELETE CASCADE
 );
 
 CREATE TABLE Sensors (
@@ -29,6 +30,7 @@ CREATE TABLE Sensors (
     idDevice INT,
     CONSTRAINT FkDevices
     FOREIGN KEY (idDevice) REFERENCES Devices(idD)
+    ON DELETE CASCADE
 );
 
 CREATE TABLE Mesures (
@@ -38,6 +40,7 @@ CREATE TABLE Mesures (
     IdSensor INT NOT NULL,
     CONSTRAINT FkSensor
     FOREIGN KEY (IdSensor) REFERENCES Sensors(IdSensors)
+    ON DELETE CASCADE
 );
 
 CREATE TABLE Groupes (
@@ -51,9 +54,11 @@ CREATE TABLE DevicesGroupLink (
     idDevicesLink INT,
     idGroupsLink INT,
     CONSTRAINT FkIdDevices
-    FOREIGN KEY (idDevicesLink) REFERENCES Devices(idD),
+    FOREIGN KEY (idDevicesLink) REFERENCES Devices(idD) 
+    ON DELETE CASCADE ,
     CONSTRAINT FkIdGroups
     FOREIGN KEY (idGroupsLink) REFERENCES Groupes(IdGroups)
+    ON DELETE CASCADE 
 );
 
 
