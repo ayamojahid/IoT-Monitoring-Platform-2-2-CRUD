@@ -7,6 +7,6 @@ echo "Failed to connect to MySQL: " . $e->getMessage();
 exit();
 }
 
-?>
+
 
 
