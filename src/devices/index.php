@@ -1,10 +1,6 @@
-<?php
-include '../database.php';
-$Query = "SELECT Devices.* , Locations.Nom nomLocation FROM Devices inner join Locations ON Devices.idLocations = Locations.idL ";
+<?
 
-
-
-$result = mysqli_query($con, $Query);
+include 'searchFiltre.php';
 // var_dump($result); 
 
 // for($i=0 ; $i < $result->num_rows ; $i++) {
@@ -14,7 +10,9 @@ $result = mysqli_query($con, $Query);
 //     echo $row["Nom"];
 // }
 
+
 ?>
+
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -58,13 +56,6 @@ $result = mysqli_query($con, $Query);
         <!-- GROUPS -->
         <section class="mb-10">
 
-            <div class="flex items-center gap-3 mb-5">
-                <i class="fa-solid fa-layer-group text-violet-400"></i>
-
-                <h2 class="text-xl font-semibold text-white">
-                    Device Groups
-                </h2>
-            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
@@ -78,7 +69,6 @@ $result = mysqli_query($con, $Query);
 
                         <i class="fa-solid fa-arrow-up-right-from-square text-slate-600 group-hover:text-cyan-400 transition"></i>
                     </div>
-
                     <h3 class="text-lg font-semibold text-white">
                         Climate Monitoring
                     </h3>
@@ -135,7 +125,46 @@ $result = mysqli_query($con, $Query);
                 </div>
 
             </div>
+            
         </section>
+        <section class="mb-10">
+            <!-- forme de filtrage -->
+    <form action="index.php" method="GET"
+          class="flex flex-col sm:flex-row gap-4 mb-6">
+
+        <!-- Recherche par nom -->
+        <div class="flex-1">
+            <input type="search"
+                   name="search"
+                   placeholder="Rechercher un device..."
+                   class="w-full bg-[#111b2e] text-white border border-slate-700
+                          rounded-lg px-4 py-2 focus:outline-none focus:border-violet-400">
+        </div>
+
+        <!-- Filtrer par état -->
+        <select name="etat"
+                class="bg-[#111b2e] text-white border border-slate-700 rounded-lg px-4 py-2">
+
+            <option value="">Tous les états</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="maintenance">Maintenance</option>
+        </select>
+
+       
+
+        <!-- Bouton -->
+        <button type="submit"
+                class="bg-violet-600 hover:bg-violet-700 text-white
+                       px-5 py-2 rounded-lg transition">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Rechercher
+        </button>
+
+    </form>
+
+    <!-- Ici tu gardes tes cards -->
+</section>
 
         <!-- DEVICES TABLE -->
         <section class="bg-[#111b2e] border border-slate-800 rounded-2xl overflow-hidden">
@@ -158,10 +187,6 @@ $result = mysqli_query($con, $Query);
                     </div>
                 </div>
 
-                <button class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
-                    <i class="fa-solid fa-plus"></i>
-                    Add Device
-                </button>
 
             </div>
 
@@ -275,6 +300,19 @@ $result = mysqli_query($con, $Query);
 
                     </tbody>
                 </table>
+                 <?if ($result->num_rows == 0) { ?>
+
+<div class="flex flex-col items-center justify-center py-10 text-center">
+    <i class="fa-solid fa-magnifying-glass text-5xl text-gray-400 animate-bounce"></i>
+    <p class="text-xl font-semibold text-gray-400">
+        Aucun device trouvé
+    </p>
+    <p class="text-sm text-gray-500 mt-2">
+        Aucun appareil ne correspond à votre recherche.
+    </p>
+</div>
+
+<?}?>
 
             </div>
         </section>
@@ -286,3 +324,5 @@ $result = mysqli_query($con, $Query);
 
 </body>
 </html>
+
+

@@ -13,7 +13,7 @@ CREATE TABLE Locations (
 
 CREATE TABLE Devices (
     idD INT AUTO_INCREMENT PRIMARY KEY,
-    NumeroSerie VARCHAR(50),
+    NumeroSerie VARCHAR(50) UNIQUE NOT NULL,
     Nom VARCHAR(50) NOT NULL,
     etat enum('active' , 'inactive' , 'maintenance'),
     idLocations INT NOT NULL,
